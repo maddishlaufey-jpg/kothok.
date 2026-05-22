@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+
+
+<html lang="bn">
+
+
+<head>
+
+
+    <meta charset="UTF-8">
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Gramin Shuhid App</title>
+
+
+    <style>
+
+
+        body {
+
+
+            background-color: #000000; /* Black background for high contrast */
+
+
+            color: #FFFF00; /* Bright yellow text so visually impaired can see */
+
+
+            font-family: Arial, sans-serif;
+
+
+            padding: 20px;
+
+
+            text-align: center;
+
+
+        }
+
+
+        h1 { font-size: 40px; color: white; }
+
+
+        
+
+
+        .status-box {
+
+
+            background: #222;
+
+
+            padding: 15px;
+
+
+            border: 3px solid #FFFF00;
+
+
+            border-radius: 12px;
+
+
+            font-size: 20px;
+
+
+            margin-bottom: 20px;
+
+
+        }
+
+
+        
+
+
+        .sub-box {
+
+
+            background: #111;
+
+
+            border: 4px dashed #FFFF00;
+
+
+            padding: 20px;
+
+
+            border-radius: 16px;
+
+
+            margin-bottom: 20px;
+
+
+        }
+
+
+        .sub-btn {
+
+
+            width: 100%;
+
+
+            padding: 20px;
+
+
+            font-size: 22px;
+
+
+            font-weight: bold;
+
+
+            color: white;
+
+
+            background-color: #f42a41; /* Bangladesh Red */
+
+
+            border: none;
+
+
+            border-radius: 12px;
+
+
+            cursor: pointer;
+
+
+        }
+
+
+
+
+
+        .ad-box {
+
+
+            background-color: #1a1a1a;
+
+
+            border: 4px solid #006a4e; /* Bangladesh Green */
+
+
+            border-radius: 16px;
+
+
+            padding: 20px;
+
+
+            margin-bottom: 25px;
+
+
+            text-align: left;
+
+
+            cursor: pointer;
+
+
+        }
+
+
+
+
+
+        .dropdown {
+
+
+            width: 100%;
+
+
+            padding: 20px;
+
+
+            font-size: 24px;
+
+
+            font-weight: bold;
+
+
+            background: #1a1a1a;
+
+
+            color: white;
+
+
+            border: 3px solid #FFFF00;
+
+
+            border-radius: 14px;
+
+
+            margin-bottom: 20px;
+
+
+        }
+
+
+
+
+
+        .big-button {
+
+
+            background-color: #111;
+
+
+            border: 4px solid #FFFF00;
+
+
+            border-radius: 20px;
+
+
+            padding: 30px;
+
+
+            margin-bottom: 20px;
+
+
+            cursor: pointer;
+
+
+        }
+
+
+        .big-button h2 { font-size: 34px; margin: 0; }
+
+
+        .big-button p { font-size: 20px; color: white; margin: 5px 0 0 0; }
+
+
+
+
+
+        /* Animation when shaking the phone */
+
+
+        .shake-flash { animation: flash 0.4s alternate 2; }
+
+
+        @keyframes flash { from { background-color: #000; } to { background-color: #f42a41; } }
+
+
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+
+
+
+    <h1>গ্রামীণ সুহৃদ (Gramin Shuhid)</h1>
+
+
+    
+
+
+    <!-- Shake Feedback -->
+
+
+    <div class="status-box" id="shake-status">📱 মোবাইল ঝাঁকালে সাহায্য পাবেন (Shake for Help)</div>
+
+
+
+
+
+    <!-- Subscription Box -->
+
+
+    <div class="sub-box" id="sub-container">
+
+
+        <span id="sub-text" style="font-size: 24px; font-weight: bold; display: block; margin-bottom: 10px;">❌ সাবস্ক্রিপশন: বন্ধ (Subscription: Inactive)</span>
+
+
+        <button id="btn-subscribe" class="sub-btn">৳২/দিন সাবস্ক্রাইব করুন (Pay 2 Tk/Day)</button>
+
+
+    </div>
+
+
+
+
+
+    <!-- Advertisement Box -->
+
+
+    <div id="offline-ad-banner" class="ad-box">
+
+
+        <span style="background:#006a4e; color:white; padding:5px; font-weight:bold; border-radius:4px;">বিজ্ঞাপন (Ad)</span>
+
+
+        <h3 id="ad-title" style="font-size: 28px; margin: 10px 0 5px 0;">অনুপম বীজ কোম্পানি</h3>
+
+
+        <p id="ad-subtext" style="font-size: 20px; margin: 0;">বিজ্ঞাপনটি শুনতে এখানে চাপুন (Tap to hear audio ad)</p>
+
+
+    </div>
+
+
+
+
+
+    <!-- Dialect Dropdown Menu -->
+
+
+    <label style="display:block; text-align:left; font-size:18px; margin-bottom:8px;">ভাষা বেছে নিন (Select Language):</label>
+
+
+    <select id="dialectSelect" class="dropdown">
+
+
+        <option value="formal">প্রমিত বাংলা (Standard Bangla)</option>
+
+
+        <option value="noakhali">নোয়াখাইল্লা (Noakhali Dialect)</option>
+
+
+        <option value="chittagong">চাটগাঁইয়া (Chittagong Dialect)</option>
+
+
+        <option value="sylhet">সিলটী (Sylhet Dialect)</option>
+
+
+    </select>
+
+
+
+
+
+    <!-- Main App Buttons -->
+
+
+    <div class="big-button" data-key="weather">
+
+
+        <h2>☁️ আবহাওয়া (Weather)</h2>
+
+
+        <p>আজকের চাষাবাদের আবহাওয়া জানুন</p>
+
+
+    </div>
+
+
+
+
+
+    <div class="big-button" data-key="health">
+
+
+        <h2>🩺 ডাক্তারখানা (Health)</h2>
+
+
+        <p>নিকটস্থ হাসপাতালের জরুরি সেবা</p>
+
+
+    </div>
+
+
+
+
+
+    <div class="big-button" data-key="market">
+
+
+        <h2>🌾 ফসলের দাম (Crop Price)</h2>
+
+
+        <p>স্থানীয় বাজারে আজকের ধানের সঠিক দাম</p>
+
+
+    </div>
+
+
+
+
+
+    <!-- BUSINESS & ACCESS ACCELERATION LOGIC INJECTOR ROUTINE -->
+
+
+    <script>
+
+
+        // --- APP VARIABLES ---
+
+
+        let selectedDialect = 'formal';
+
+
+        let hasUserPaid = false;
+
+
+        let currentAdNumber = 0;
+
+
+
+
+
+        // Shake Tracking Variables
+
+
+        let lastX = null, lastY = null, lastZ = null;
+
+
+        let shakeTime = 0;
+
+
+
+
+
+        // --- DIALECT DICTIONARY (Pre-written Bangla translations) ---
+
+
+        const dialectVoiceDatabase = {
+
+
+            formal: {
+
+
+                shake: "আপনি মোবাইল ঝাঁকিয়েছেন। স্ক্রিনের যেকোনো বড় বোতামে চাপ দিয়ে তথ্য শুনুন।",
+
+
+                weather: "আজ আপনার এলাকায় বৃষ্টি হওয়ার কোনো সম্ভাবনা নেই। আকাশ পরিষ্কার থাকবে।",
+
+
+                health: "বিনামূল্যে জরুরি চিকিৎসার জন্য আপনার নিকটস্থ ইউনিয়ন স্বাস্থ্য কেন্দ্রে যোগাযোগ করুন।",
+
+
+                market: "আজকের পাইকারি বাজারে আমন ধান প্রতি মণ এগারো শত টাকা।"
+
+
+            },
+
+
+            noakhali: {
+
+
+                shake: "আন্নে মোবাইল হেলাইছেন? তথ্য হুনার লাই স্ক্রিনের বড় বাটন উগ্গাত চাপ দেন।",
+
+
+                weather: "আজগা আন্নের এলাকায় মেঘ হইবার কোনো কথা নেই। আসমান পরিষ্কার থাকব।",
+
+
+                health: "বিনা টেঁয়ায় চিকিৎসার লাই আন্নের বাড়ির কুনাত যে ইউনিয়ন হাসপাতাল আছে হিয়ানো চলি যান।",
+
+
+                market: "আজগার বাজারে ভালা ধান এক মণ এগারো শ টিয়া করি বেচা যোর।"
+
+
+            },
+
+
+            chittagong: {
+
+
+                shake: "তুঁই মোবাইল লারাইছচ না ক্যা? হুননোর লাই স্ক্রিনর বড় বোতাম ইজ্ঞাত এক্কানা চাপ দেও।",
+
+
+                weather: "আইজকুয়া তোঁয়ার এলাকায় মেঘ হইবার কোনো লক্ষণ নাইরে বাজি। আসমান একদম চাফা।",
+
+
+                health: "বিনা টেঁয়ার চিকিৎসার লাই তোঁয়ার বাড়ির ল্যর ইউনিয়ন স্বাস্থ্য কেন্দ্রত গিয়ই যোগাযোগ গরঅ।",
+
+
+                market: "আইজকার বাজারত গম ধান এক মণ এগারো শ টিয়া গরি বেচাকেনা চলের।"
+
+
+            },
+
+
+            sylhet: {
+
+
+                shake: "আপনি মোবাইল ঝাকাইছইন? হুনার লাগি স্ক্রিনর বড় বোতাম ওগুত টিপা দেওকা।",
+
+
+                weather: "আইজ আমরার এলাকায় মেঘ হওয়ার কোনো কারবার নাই। আসমান খুব ফরিষ্কার।",
+
+
+                health: "বিনা টেখায় চিকিৎসার লাগি আপনার ইউনিয়নর সরকারি হাসফাতালও গিয়া খবর লওকা।",
+
+
+                market: "আইজকর বাজারও ভালা ধান এক মোণ এগারো শ টেখা করি বেচাকেনা অর।"
+
+
+            }
+
+
+        };
+
+
+
+
+
+        // --- PRE-CACHED ADVERTISMENTS DATABASE ---
+
+
+        const offlineAdsList = [
+
+
+            { title: "অনুপম বীজ কোম্পানি 🌾", text: "ভালো বীজে ভালো ফসল! ফলন হবে দ্বিগুণ।", audio: "আজই জমিতে ব্যবহার করুন অনুপম কোম্পানির হাইব্রিড ধানের বীজ। ফলন পাবেন ডাবল!" },
+
+
+            { title: "বিকাশ অ্যাপ ব্যবহার করুন 📱", text: "বোতাম টিপেই বাড়ির মানুষের কাছে টাকা পাঠান সহজে।", audio: "শহর থেকে নিজের গ্রামে বাড়ির মানুষের কাছে বিকাশ দিয়ে টাকা পাঠান সহজে এবং নিরাপদে।" }
+
+
+        ];
+
+
+
+
+
+        // --- TEXT TO SPEECH ENGINE ---
+
+
+        function speakOutLoud(textToSpeak) {
+
+
+            window.speechSynthesis.cancel(); // Stop talking if already speaking
+
+
+            let speechNode = new SpeechSynthesisUtterance(textToSpeak);
+
+
+            speechNode.lang = 'bn-BD'; // Force phone to use Bengali Speech Engine
+
+
+            speechNode.rate = 0.80;    // Speak slowly for elderly people
+
+
+            window.speechSynthesis.speak(speechNode);
+
+
+        }
+
+
+
+
+
+        // --- TELEPHONE SUBSCRIPTION BILLING ---
+
+
+        document.getElementById('btn-subscribe').addEventListener('click', () => {
+
+
+            let confirmPayment = confirm("আপনি প্রতিদিন ২ টাকা খরচে সাবস্ক্রাইব করতে চান? আপনার সিম ব্যালেন্স থেকে টাকা করা হবে।");
+
+
+            if (confirmPayment) {
+
+
+                hasUserPaid = true;
+
+
+                
+
+
+                // Save to phone storage so it remembers offline
+
+
+                localStorage.setItem('premium_user_status', 'active');
+
+
+                
+
+
+                // Update UI
+
+
+                document.getElementById('sub-text').innerText = "👑 প্রিমিয়াম স্ট্যাটাস: চালু (Premium Active)";
+
+
+                document.getElementById('sub-text').style.color = "#006a4e";
+
+
+                document.getElementById('sub-container').style.backgroundColor = "#222";
+
+
+                document.getElementById('btn-subscribe').style.display = 'none';
+
+
+                document.getElementById('offline-ad-banner').style.display = 'none'; // Hide ads
+
+
+                
+
+
+                speakOutLoud("ধন্যবাদ! আপনার ২ টাকা দৈনিক সাবস্ক্রিপশন চালু হয়েছে।");
+
+
+            }
+
+
+        });
+
+
+
+
+
+        // --- OFFLINE AD ENGINE ---
+
+
+        document.getElementById('offline-ad-banner').addEventListener('click', () => {
+
+
+            speakOutLoud(offlineAdsList[currentAdNumber].audio);
+
+
+        });
+
+
+
+
+
+        function rotateAds() {
+
+
+            if (hasUserPaid) return;
+
+
+            currentAdNumber = (currentAdNumber + 1) % offlineAdsList.length;
+
+
+            document.getElementById('ad-title').innerText = offlineAdsList[currentAdNumber].title;
+
+
+            document.getElementById('ad-subtext').innerText = offlineAdsList[currentAdNumber].text;
+
+
+        }
+
+
+        setInterval(rotateAds, 15000); // Rotate ads every 15 seconds
+
+
+
+
+
+        // --- SHAKE DETECTION ENGINE ---
+
+
+        if (window.DeviceMotionEvent) {
+
+
+            window.addEventListener('devicemotion', (e) => {
+
+
+                let accel = e.accelerationIncludingGravity;
+
+
+                if (!accel.x) return;
+
+
+
+
+
+                let timeNow = new Date().getTime();
+
+
+                if ((timeNow - shakeTime) > 3000) { // Delay triggers by 3 seconds
+
+
+                    let diffX = Math.abs(lastX - accel.x);
+
+
+                    let diffY = Math.abs(lastY - accel.y);
+
+
+
+
+
+                    if (diffX > 15 && diffY > 15) { // If phone is shaken hard enough
+
+
+                        document.body.classList.add('shake-flash');
+
+
+                        setTimeout(() => document.body.classList.remove('shake-flash'), 800);
